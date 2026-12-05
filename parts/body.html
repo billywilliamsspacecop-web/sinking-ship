@@ -1,0 +1,139 @@
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="The ship"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="hud" id="hud" hidden>
+    <div class="brand"><b>Sinking Ship</b><span id="hudSub">Endless · 0:00</span></div>
+    <div class="meters" id="meters">
+      <div class="meter" id="mAlt" title="Altitude: how high above the gas giant you are. Zero and the ship burns up."><em>Altitude</em><span class="bar"><i style="--c:var(--cyan)"></i></span></div>
+      <div class="meter" id="mHull" title="Hull: breaches and asteroid hits wear it down."><em>Hull</em><span class="bar"><i style="--c:var(--mint)"></i></span></div>
+      <div class="meter" id="mO2" title="Air: breaches and fires use it up. The Greenhouse makes more."><em>Air</em><span class="bar"><i style="--c:#9fd8ff"></i></span></div>
+      <div class="meter" id="mPow" title="Power: from the reactor. Keep it cool."><em>Power</em><span class="bar"><i style="--c:var(--amber)"></i></span></div>
+      <div class="meter" id="mFuel" title="Fuel: carry fuel canisters from the Cargo hold to the intake in the Engine room."><em>Fuel</em><span class="bar"><i style="--c:var(--violet)"></i></span></div>
+    </div>
+  </header>
+  <div class="orders" id="orders" role="status" hidden><b id="ordWho">Your job</b><span id="ordTxt"></span><button type="button" id="ordSkip" hidden>Skip</button></div>
+
+  <div class="start" id="start">
+    <canvas class="tart" id="titleArt" aria-hidden="true"></canvas>
+    <div class="tmenu" id="tMenu">
+      <div class="tlogo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1 class="ttl">Sinking Ship</h1>
+      <p class="tsub">keep her flying</p>
+      <p id="startBlurb">The Gull is a rusty old cargo hauler with a homey crew, and everything on her breaks. Weld, spray, fix and fuel with your crew, and don't let her sink.</p>
+      <div class="tbtns">
+        <button id="startBtn" type="button">Endless</button>
+        <button id="tTut" class="alt" type="button">First shift</button>
+        <button id="tCoop" class="alt" type="button">Co-op</button>
+        <button id="tSet" class="alt" type="button">Settings</button>
+        <button id="tNew" class="alt" type="button">What's new<span class="tdot" id="tNewDot" hidden>New</span></button>
+      </div>
+      <div class="tsave" id="tSave" hidden><b>Best runs</b><dl id="tSaveL"></dl></div>
+      <p class="hphones"><svg viewBox="0 0 12 11" width="22" height="20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 1h6v1H3zM2 2h1v1H2zM9 2h1v1H9zM1 3h1v3H1zM10 3h1v3h-1zM0 6h3v4H0zM9 6h3v4H9z"/></svg>Headphones recommended · Story mode coming later</p>
+      <p class="credit"><span class="pblogo" aria-hidden="true"><i></i><i></i><i></i></span>Created by <b>Print-Brick Studios</b></p>
+    </div>
+    <button class="tmus" id="tMusic" type="button" aria-pressed="true">Music on</button>
+    <p class="tver" id="tVer">Version 0.015</p>
+    <div class="tnew" id="whatsNew" role="dialog" aria-label="What's new" hidden><div class="panel-head"><h2>What's new</h2><button class="buy" id="newBack" type="button">Close</button></div><b>New in v0.015</b><ul><li>The deckhand on the main menu now wears a space suit with a bubble helmet, climbs out of a roof hatch on a tether to fight the fire, and climbs back in.</li><li>The Gull bumps the planet like a bumper car, floats away, drifts back and bumps it again, instead of sitting against it.</li></ul><b>New in v0.014</b><ul>
+      <li>A real main menu. The Gull limps through space toward an asteroid storm, on fire, with a deckhand on the roof putting it out, Biscuit in the cockpit and bits falling off. She ignores the Turn back sign.</li>
+      <li>A pointer arrow shows which menu button you're on, with the mouse or a controller, on the main menu and in Settings. The row you're on in Settings lights up.</li>
+      <li>More controllers: Xbox, Switch Pro and most other pads work, not only DualSense, and the button names on screen match yours. Pads that don't report a standard layout get their d-pad read too.</li>
+      <li>A pixel mouse pointer. It hides while you play with a controller and comes back when you move the mouse.</li>
+      <li>What's new moved behind its own button, with a New tag when there's an update.</li>
+    </ul><b style="margin-top:8px">v0.013</b><ul>
+      <li>Controller support for the couch. Plug in or pair a DualSense, Xbox or most other controllers: the left stick walks, ✕ uses, ○ backs out, △ shows names and roles and Options pauses.</li>
+      <li>Every job mini game plays on the controller, and the prompts show its buttons once you pick it up.</li>
+      <li>The title screen, Settings, co-op lobby, pause menu and role card all work with the stick and buttons.</li>
+      <li>The controller rumbles when rocks hit and when a job game goes right or wrong. Turn it off in Settings.</li>
+      <li>Bigger words for bigger screens. The first time you open the game it asks what you're playing on: a phone, a computer or a big TV from the couch. Everything is sized to match, and you can change it in Settings under Screen. It's remembered in this browser for now.</li>
+      <li>Esc on the pause menu now resumes instead of quitting.</li>
+    </ul><b style="margin-top:8px">v0.012</b><ul>
+      <li>Every job is now a small hands-on game, and each one is shuffled every time: weld the seam or line up a patch, hose the flames or stamp out flare-ups, turn the bolts or tune the gauges, bleed the reactor valve without rattling it loose, weave through rocks at the wheel and seat the fuel canister.</li>
+      <li>A cast of ten deckhands, each drawn as their own character: Dot, Brick, Ash, Skip, Juniper, Mo, Tank, Volt, Zip and Doc.</li>
+      <li>Everyone has a knack. The Mechanic fixes faster, the Welder welds faster, the Firefighter shrugs off flames, the Pilot steers cleaner, the Cook heals the crew nearby, the Hauler carries fuel at full speed, the Reactor tech vents faster, the Runner runs faster and the Medic is tougher.</li>
+      <li>The Empath has Biscuit, the crew mutt, who runs to where the next trouble will start, and a paw print marks the spot.</li>
+      <li>A card at the start of each run shows who you are and what your knack is. In solo you can pick someone else. Co-op players get a character too.</li>
+      <li>Press Tab to see everyone's name and role. Job mini games can be turned off in Settings to go back to holding the button.</li>
+      <li>Version numbers now count in hundredths: what was 1.0 is v0.01 and 1.1 is v0.011.</li>
+    </ul><b style="margin-top:8px">v0.011</b><ul>
+      <li>A whole new look: the Gull is now a beat-up cargo hauler with rust, pipes and hazard stripes, plus plants, rugs, string lights and warm lamps where the crew lives.</li>
+      <li>Every room, machine and crew member redrawn with more detail. The crew are deckhands in coveralls, each with their own hat.</li>
+      <li>A job box at the top always tells you what to do next, and amber dots on the floor lead you there.</li>
+      <li>First shift: Maggie the foreman walks you through one of each job.</li>
+      <li>Computer crew move and work a bit slower and leave the jobs near you for you.</li>
+      <li>The camera follows you up close. Pick Whole ship in Settings to see everything at once.</li>
+    </ul><b style="margin-top:8px">v0.01</b><ul>
+      <li>The first flight. Endless survival over a gas giant: keep the orbit, hull, oxygen, power and fuel up for as long as you can.</li>
+      <li>Hull breaches, fires, broken engines, a reactor that runs hot, asteroid fields and fuel runs. It all piles up faster the longer you last.</li>
+      <li>Three tools on the racks in the Workshop: welder, extinguisher and wrench. One in your hands at a time.</li>
+      <li>Computer crewmates fill every empty seat and pick up whatever needs doing.</li>
+      <li>Co-op for up to 4 by room code, same as Meadow Mixer.</li>
+      <li>Settings on the title screen with Audio, Graphics, Controls and Aesthetic, including 24, 30, 60, 100 or uncapped frames.</li>
+    </ul></div>
+  </div>
+
+  <section class="panel" id="lobby" aria-label="Co-op" hidden>
+    <div class="panel-head"><h2>Co-op</h2><button class="buy" id="lobbyBack" type="button">Back</button></div>
+    <ul class="setlist">
+      <li class="savecode"><div><b>Your name</b><p>Shown on your crew member's name tag.</p><input id="coopName" class="coopname" maxlength="14" placeholder="Your name" aria-label="Your name" autocomplete="off" spellcheck="false"></div></li>
+      <li class="savecode"><div><b>Host a ship</b><p>Press Host and share the room code. Your room code stays the same every time you host. Computer crew fill the empty seats.</p></div><div class="savebtns"><button class="buy" id="coopHost" type="button">Host</button></div></li>
+      <li class="savecode"><div><b>Join a ship</b><p>Type your friend's room code and press Join.</p><input id="coopCode" class="coopcode" maxlength="5" placeholder="Code" aria-label="Room code" autocomplete="off" spellcheck="false"></div><div class="savebtns"><button class="buy" id="coopJoin" type="button">Join</button></div></li>
+      <li class="savecode" id="crewRow" hidden><div><b>Crew</b><p class="coopst" id="coopStatus">Not connected.</p><ul class="news" id="crewList" style="list-style:none;padding-left:8px"></ul></div><div class="savebtns"><button class="buy" id="coopLaunch" type="button" hidden>Launch</button><button class="buy" id="coopLeave" type="button">Leave</button></div></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="settings" aria-label="Settings" hidden>
+    <div class="panel-head"><h2 id="setTitle">Settings</h2><button class="buy" id="setBack" type="button">Close</button></div>
+    <ul class="setlist">
+      <li class="sethead"><b>Audio</b></li>
+      <li class="wide"><div><b>Volume</b><p>Everything at once.</p></div><input class="setrange" id="pVol" type="range" min="0" max="100" step="5" aria-label="Volume"><output id="pVolO">100%</output></li>
+      <li><div><b>Ship music</b><p>The low pulse during a run. It speeds up when things get bad.</p></div><button class="buy" id="pMus" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Title music</b><p>The tune on the title screen.</p></div><button class="buy" id="pTitleMus" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Alarm sound</b><p>The klaxon when a meter runs low.</p></div><button class="buy" id="pKlax" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Play in the background</b><p>Keep the sound going when you switch to another tab or window.</p></div><button class="buy" id="pBg" type="button" aria-pressed="false">Off</button></li>
+      <li class="sethead"><b>Graphics</b></li>
+      <li><div><b>Screen</b><p>What you play on. Sizes the words, buttons and ship so you can read them from where you sit.</p></div><select class="setsel" id="pScreen" aria-label="Screen"><option value="phone">Phone or tablet</option><option value="pc">Computer</option><option value="tv">Big TV</option></select></li>
+      <li><div><b>Resolution</b><p>Lower it if the ship feels slow on this computer.</p></div><select class="setsel" id="pRes" aria-label="Resolution"><option value="high">Sharp</option><option value="med">Balanced</option><option value="low">Fast</option></select></li>
+      <li><div><b>Frame rate</b><p>Lower saves battery. Uncapped runs as fast as your screen refreshes.</p></div><select class="setsel" id="pFps" aria-label="Frame rate"><option value="24">24</option><option value="30">30</option><option value="60">60</option><option value="100">100</option><option value="0">Uncapped</option></select></li>
+      <li><div><b>Menu size</b><p>Fine-tune the words, meters and buttons on top of your Screen choice.</p></div><select class="setsel" id="pUi" aria-label="Menu size"><option value="0.9">Small</option><option value="1">Normal</option><option value="1.15">Large</option><option value="1.3">Extra large</option></select></li>
+      <li><div><b>Screen shake</b><p>The ship rocks when asteroids hit.</p></div><button class="buy" id="pShake" type="button" aria-pressed="true">On</button></li>
+      <li class="sethead"><b>Controls</b></li>
+      <li><div><b>Keys</b><p>WASD or arrows to walk. Space or E to use. Jobs open a small game: arrows and E play it, Q backs out. Q drops what you hold. Tab shows names and roles. Esc pauses.</p></div></li>
+      <li><div><b>Controller</b><p>DualSense, Xbox and most others. Left stick or d-pad walks and plays the job games, ✕ / A uses, ○ / B drops or backs out, △ / Y shows names and roles, Options / Menu pauses. In menus the stick moves, ✕ presses and ○ goes back. Press any button once if the game doesn't notice it.</p></div></li>
+      <li><div><b>Controller rumble</b><p>A buzz when rocks hit and when a job game goes right or wrong.</p></div><button class="buy" id="pRumble" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Job mini games</b><p>Each repair is a small game. Turn off to just hold Use instead.</p></div><button class="buy" id="pMini" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Camera</b><p>Follow keeps you up close. Whole ship fits everything on the screen. Auto follows unless your screen is very big.</p></div><select class="setsel" id="pCam" aria-label="Camera"><option value="auto">Auto</option><option value="fit">Whole ship</option><option value="follow">Follow me</option></select></li>
+      <li><div><b>Touch controls</b><p>A stick and a Use button on the screen.</p></div><select class="setsel" id="pTouch" aria-label="Touch controls"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></li>
+      <li><div><b>Job arrows</b><p>Arrows at the screen edge point to trouble you can't see.</p></div><button class="buy" id="pArrows" type="button" aria-pressed="true">On</button></li>
+      <li class="sethead"><b>Aesthetic</b></li>
+      <li><div><b>Scanlines</b><p>Thin lines like an old screen.</p></div><button class="buy" id="pCrt" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Alarm lights</b><p>The red flashing when a meter runs low. Turn off if flashing bothers you.</p></div><button class="buy" id="pFlash" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Text outlines</b><p>Thin outlines on words and boxes.</p></div><button class="buy" id="pOutline" type="button" aria-pressed="true">On</button></li>
+      <li><div><b>Room signs</b><p>Name plates over the door of each room.</p></div><button class="buy" id="pNames" type="button" aria-pressed="true">On</button></li>
+      <li class="sethead"><b>Your runs</b></li>
+      <li class="danger"><div><b>Clear best runs</b><p>Erase your best times on this computer.</p></div><button class="buy" id="setWipe" type="button">Clear</button></li>
+      <li class="ingame"><div><b>Quit the run</b><p>Back to the title screen. This run ends.</p></div><button class="buy" id="setQuit" type="button">Quit</button></li>
+      <li class="savecode dev" id="devLock"><div><b>Developer mode</b><p>Enter the pass code to open the testing tools.</p></div><div class="savebtns"><input id="devCode" class="coopcode" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Pass code" aria-label="Developer pass code"><button class="buy" id="devUnlock" type="button">Unlock</button></div></li>
+      <li class="savecode dev" id="devRow" hidden><div><b>Developer mode</b><p>Testing tools. Most work during a run.</p></div>
+        <div class="devtools"><button class="buy" type="button" data-dev="breach">Hull breach</button><button class="buy" type="button" data-dev="fire">Fire</button><button class="buy" type="button" data-dev="fault">Break a system</button><button class="buy" type="button" data-dev="rocks">Asteroid field</button><button class="buy" type="button" data-dev="heat">Reactor hot</button></div>
+        <div class="devtools"><button class="buy" type="button" data-dev="fill">Fill all meters</button><button class="buy" type="button" data-dev="calm">Clear all trouble</button><button class="buy" type="button" data-dev="god" aria-pressed="false">Can't sink</button><button class="buy" type="button" data-dev="fast" aria-pressed="false">Time x3</button><button class="buy" type="button" data-dev="skip">+2 minutes harder</button></div>
+        <div class="devtools"><button class="buy" type="button" data-dev="botme" aria-pressed="false">Bot plays me</button><button class="buy" type="button" data-dev="sink">Sink now</button><button class="buy" type="button" data-dev="seats">Crew size</button><button class="buy" type="button" data-dev="log">Copy log</button><button class="buy" type="button" data-dev="off">Lock developer mode</button></div>
+        <pre class="devlog" id="devLog">Nothing yet.</pre></li>
+    </ul>
+  </section>
+
+  <nav class="dock" id="dock" aria-label="Panels" hidden>
+    <button type="button" id="btnPause">Pause</button>
+    <button type="button" id="btnSettings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <div class="touch" id="touch" hidden>
+    <div class="stick" id="stick"><i id="stickKnob"></i></div>
+    <button type="button" class="tuse" id="tUse">Use</button>
+    <button type="button" class="tdrop" id="tDrop">Drop</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" data-show="false"></div>
+  <div class="askcard" id="askCard" role="dialog" aria-labelledby="askT" hidden><b id="askT"></b><p id="askP"></p><div class="askb" id="askB"></div></div>
+</div>
