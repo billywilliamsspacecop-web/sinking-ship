@@ -24,7 +24,7 @@ Open `index.html` in a browser, or play on the GitHub Pages site.
 - Screen: first launch asks phone, computer or big TV and sizes text and the ship to match (Settings > Screen).
 
 ## Versions
-Versions count in hundredths: v0.01 was the first build (once called 1.0), v0.011 the rusty hauler look (once 1.1), v0.012 the mini games and cast, v0.013 controller support and the screen-size picker, v0.014 the main menu scene, a pointer and highlight for menus and Settings, and generic gamepads (Xbox, Switch Pro and others), v0.015 a space-suited deckhand and a ship that bumps the planet and drifts off on the menu.
+Versions count in hundredths: v0.01 was the first build (once called 1.0), v0.011 the rusty hauler look (once 1.1), v0.012 the mini games and cast, v0.013 controller support and the screen-size picker, v0.014 the main menu scene, a pointer and highlight for menus and Settings, and generic gamepads (Xbox, Switch Pro and others), v0.015 a space-suited deckhand and a ship that bumps the planet and drifts off on the menu, v0.016 a big, readable co-op room code.
 
 ## Files
 - `index.html` — the whole game (built from `parts/` by `build.sh`)

@@ -4,7 +4,7 @@
 const { TS, MW, MH, STATIONS, ROOMS, I, grid, roomAt, SYS_NAME, TOOL_NAME, TOOL_AT } = SIM;
 const $ = id => document.getElementById(id);
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GAME_VER = '0.015'; // versions count in hundredths: 1.0 was v0.01, 1.1 was v0.011
+const GAME_VER = '0.016'; // versions count in hundredths: 1.0 was v0.01, 1.1 was v0.011
 // how big to draw everything for the screen they play on: ui scales words and panels, z zooms the ship
 const SCR = { phone: { ui: 1, z: 1 }, pc: { ui: 1.3, z: 1.25 }, tv: { ui: 1.75, z: 1.6 } };
 const scr = () => SCR[PREFS.screen] || (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? SCR.phone : SCR.pc);
@@ -1779,6 +1779,7 @@ function loadPeer(){
 }
 const stEl = $('coopStatus');
 function coopStatus(s){ stEl.textContent = s; nlog(s); }
+function coopCode(code){ stEl.textContent = ''; const a = document.createElement('span'); a.textContent = 'Your room code:'; const b = document.createElement('b'); b.className = 'rcode'; b.textContent = code; const c = document.createElement('span'); c.textContent = 'Share it with your crew, then press Launch.'; stEl.append(a, b, c); nlog('Room code ' + code); }
 function roomCode(){ let c = ''; try { c = localStorage.getItem(ROOM_K) || ''; } catch (e) {} if (!/^[A-Z]{5}$/.test(c)){ const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; c = ''; for (let i = 0; i < 5; i++) c += L[Math.floor(Math.random() * L.length)]; try { localStorage.setItem(ROOM_K, c); } catch (e) {} } return c; }
 function crewShow(){
   const ul = $('crewList'); ul.textContent = '';
@@ -1808,7 +1809,7 @@ async function netHost(){
   let Peer; try { Peer = await loadPeer(); } catch (e) { coopStatus('Could not load the co-op link. Check the connection.'); return; }
   NET.code = roomCode(); NET.role = 'host'; crewShow();
   const peer = new Peer(PEER_PREFIX + NET.code); NET.peer = peer;
-  peer.on('open', () => { coopStatus(`Room code ${NET.code}. Share it, then press Launch.`); });
+  peer.on('open', () => { coopCode(NET.code); });
   peer.on('error', e => { coopStatus(e && e.type === 'unavailable-id' ? 'That room is already open in another tab.' : 'Co-op hiccup: ' + (e && e.type || 'unknown')); });
   peer.on('connection', conn => {
     conn.on('open', () => { NET.conns.push(conn); nlog('joined ' + conn.peer); });

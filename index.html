@@ -103,7 +103,8 @@ button{touch-action:manipulation}
 .savebtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .coopcode,.coopname,#saveCode{font:inherit;font-family:var(--display);background:#1a120c;color:var(--ink);border:2px solid var(--line);border-radius:3px;padding:4px 7px;margin-top:6px;width:100%;user-select:text;-webkit-user-select:text}
 .coopcode{text-transform:uppercase;letter-spacing:3px;width:9em}
-.coopst{font-family:var(--label);font-size:10px!important;letter-spacing:.5px;color:var(--cyan)!important}
+.coopst{font-size:calc(14px*var(--ui))!important;line-height:1.4;color:var(--cyan)!important}
+.rcode{display:block;margin:6px 0;padding:6px 10px;font-family:var(--display);font-size:calc(34px*var(--ui));letter-spacing:.3em;color:#ffd86a;background:#1a1410;border:2px solid #ffb84a;border-radius:4px;text-align:center;user-select:all}
 .devtools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.devtools .buy{font-size:12px;padding:4px 8px}
 .devlog{margin:6px 0 0;font:11px/1.35 ui-monospace,monospace;white-space:pre-wrap;background:rgba(0,0,0,.35);border:1px solid var(--line);padding:6px;max-height:120px;overflow:auto;user-select:text;-webkit-user-select:text}
 .news{margin:0 0 10px;padding:8px 10px;background:rgba(0,0,0,.25);border:2px solid var(--line);border-radius:4px;font-size:12.5px}
@@ -225,8 +226,8 @@ body.padnav,body.padnav *{cursor:none!important}
       <p class="credit"><span class="pblogo" aria-hidden="true"><i></i><i></i><i></i></span>Created by <b>Print-Brick Studios</b></p>
     </div>
     <button class="tmus" id="tMusic" type="button" aria-pressed="true">Music on</button>
-    <p class="tver" id="tVer">Version 0.015</p>
-    <div class="tnew" id="whatsNew" role="dialog" aria-label="What's new" hidden><div class="panel-head"><h2>What's new</h2><button class="buy" id="newBack" type="button">Close</button></div><b>New in v0.015</b><ul><li>The deckhand on the main menu now wears a space suit with a bubble helmet, climbs out of a roof hatch on a tether to fight the fire, and climbs back in.</li><li>The Gull bumps the planet like a bumper car, floats away, drifts back and bumps it again, instead of sitting against it.</li></ul><b>New in v0.014</b><ul>
+    <p class="tver" id="tVer">Version 0.016</p>
+    <div class="tnew" id="whatsNew" role="dialog" aria-label="What's new" hidden><div class="panel-head"><h2>What's new</h2><button class="buy" id="newBack" type="button">Close</button></div><b>New in v0.016</b><ul><li>When you host co-op, the room code now shows big in its own box, easy to read out to your crew from across the room.</li></ul><b>New in v0.015</b><ul><li>The deckhand on the main menu now wears a space suit with a bubble helmet, climbs out of a roof hatch on a tether to fight the fire, and climbs back in.</li><li>The Gull bumps the planet like a bumper car, floats away, drifts back and bumps it again, instead of sitting against it.</li></ul><b>New in v0.014</b><ul>
       <li>A real main menu. The Gull limps through space toward an asteroid storm, on fire, with a deckhand on the roof putting it out, Biscuit in the cockpit and bits falling off. She ignores the Turn back sign.</li>
       <li>A pointer arrow shows which menu button you're on, with the mouse or a controller, on the main menu and in Settings. The row you're on in Settings lights up.</li>
       <li>More controllers: Xbox, Switch Pro and most other pads work, not only DualSense, and the button names on screen match yours. Pads that don't report a standard layout get their d-pad read too.</li>
@@ -907,7 +908,7 @@ if (typeof module !== 'undefined') module.exports = SIM;
 const { TS, MW, MH, STATIONS, ROOMS, I, grid, roomAt, SYS_NAME, TOOL_NAME, TOOL_AT } = SIM;
 const $ = id => document.getElementById(id);
 const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GAME_VER = '0.015'; // versions count in hundredths: 1.0 was v0.01, 1.1 was v0.011
+const GAME_VER = '0.016'; // versions count in hundredths: 1.0 was v0.01, 1.1 was v0.011
 // how big to draw everything for the screen they play on: ui scales words and panels, z zooms the ship
 const SCR = { phone: { ui: 1, z: 1 }, pc: { ui: 1.3, z: 1.25 }, tv: { ui: 1.75, z: 1.6 } };
 const scr = () => SCR[PREFS.screen] || (typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches ? SCR.phone : SCR.pc);
@@ -2682,6 +2683,7 @@ function loadPeer(){
 }
 const stEl = $('coopStatus');
 function coopStatus(s){ stEl.textContent = s; nlog(s); }
+function coopCode(code){ stEl.textContent = ''; const a = document.createElement('span'); a.textContent = 'Your room code:'; const b = document.createElement('b'); b.className = 'rcode'; b.textContent = code; const c = document.createElement('span'); c.textContent = 'Share it with your crew, then press Launch.'; stEl.append(a, b, c); nlog('Room code ' + code); }
 function roomCode(){ let c = ''; try { c = localStorage.getItem(ROOM_K) || ''; } catch (e) {} if (!/^[A-Z]{5}$/.test(c)){ const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; c = ''; for (let i = 0; i < 5; i++) c += L[Math.floor(Math.random() * L.length)]; try { localStorage.setItem(ROOM_K, c); } catch (e) {} } return c; }
 function crewShow(){
   const ul = $('crewList'); ul.textContent = '';
@@ -2711,7 +2713,7 @@ async function netHost(){
   let Peer; try { Peer = await loadPeer(); } catch (e) { coopStatus('Could not load the co-op link. Check the connection.'); return; }
   NET.code = roomCode(); NET.role = 'host'; crewShow();
   const peer = new Peer(PEER_PREFIX + NET.code); NET.peer = peer;
-  peer.on('open', () => { coopStatus(`Room code ${NET.code}. Share it, then press Launch.`); });
+  peer.on('open', () => { coopCode(NET.code); });
   peer.on('error', e => { coopStatus(e && e.type === 'unavailable-id' ? 'That room is already open in another tab.' : 'Co-op hiccup: ' + (e && e.type || 'unknown')); });
   peer.on('connection', conn => {
     conn.on('open', () => { NET.conns.push(conn); nlog('joined ' + conn.peer); });
